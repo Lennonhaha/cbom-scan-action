@@ -14,7 +14,7 @@ appear in the source, and where. It does not score, gate, certify, or decide whe
 anything "passes".
 
 This action is a wrapper around the [`cbom-tools`](https://www.npmjs.com/package/cbom-tools)
-npm package, pinned to version `0.3.1` by default; change it with the `version` input.
+npm package, pinned to version `0.3.5` by default; change it with the `version` input.
 Pinning is on purpose: two reports are only comparable when the same tool version
 produced them, and the report's wording and thresholds are part of this action's
 behaviour.
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: Lennonhaha/cbom-scan-action@v0
         with:
-          version: "0.3.1"
+          version: "0.3.5"
 ```
 
 Two artifacts come out: `app.cbom.json` (CycloneDX 1.7) and `self-check.md`
@@ -52,7 +52,7 @@ Two artifacts come out: `app.cbom.json` (CycloneDX 1.7) and `self-check.md`
 | `path` | `.` | directory to scan, relative to the workspace |
 | `out-dir` | `cbom-out` | where the CBOM, report and scan log go |
 | `redact` | `true` | replace absolute paths with `<redacted>` in the report |
-| `version` | `0.3.1` | `cbom-tools` version to run — pin it |
+| `version` | `0.3.5` | `cbom-tools` version to run — pin it |
 | `node-version` | `22` | Node used to run the tool |
 | `upload-artifacts` | `true` | upload CBOM + report + log |
 
