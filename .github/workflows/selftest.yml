@@ -1,0 +1,44 @@
+name: selftest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: inventory runs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the action on a small corpus
+        id: scan
+        uses: ./
+        with:
+          path: fixtures/sample
+          out-dir: cbom-out
+          upload-artifacts: "false"
+
+      - name: The CBOM is a CycloneDX 1.7 document with at least one component
+        run: |
+          node -e "
+            const b = require('./cbom-out/app.cbom.json');
+            if (b.bomFormat !== 'CycloneDX') { console.error('bomFormat', b.bomFormat); process.exit(1); }
+            if (b.specVersion !== '1.7') { console.error('specVersion', b.specVersion); process.exit(1); }
+            if (!Array.isArray(b.components) || b.components.length === 0) { console.error('no components'); process.exit(1); }
+            console.log('components', b.components.length);
+          "
+
+      - name: The report exists and does not leak the runner's absolute paths
+        run: |
+          node -e "
+            const fs = require('fs');
+            const md = fs.readFileSync('cbom-out/self-check.md', 'utf8');
+            if (!md.trim()) { console.error('empty report'); process.exit(1); }
+            if (md.includes('/home/runner')) { console.error('absolute runner path leaked'); process.exit(1); }
+            console.log('report bytes', Buffer.byteLength(md));
+          "

@@ -35,7 +35,7 @@ inputs:
   version:
     description: cbom-tools version to run. Pin it; a report produced by a different tool version is not comparable.
     required: false
-    default: "0.3.1"
+    default: "0.3.5"
   node-version:
     description: Node version used to run the tool.
     required: false
